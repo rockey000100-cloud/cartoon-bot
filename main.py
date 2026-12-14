@@ -1,4 +1,4 @@
-import os, io, json, random, textwrap, requests
+import os, io, json, random, textwrap, requests, subprocess
 from urllib.parse import quote
 import google.generativeai as genai
 from gtts import gTTS
@@ -8,7 +8,8 @@ from moviepy.editor import ImageClip, AudioFileClip, concatenate_videoclips
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 TG_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TG_CHAT = os.environ["TELEGRAM_CHAT_ID"]
-FONT = "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf"
+FONT = subprocess.run(["fc-match", "-f", "%{file}", "Noto Sans Devanagari"],
+                      capture_output=True, text=True).stdout.strip()
 W, H = 1280, 720
 
 THEMES = ["चूहा और बिल्ली", "एक छोटा हाथी जो उड़ना चाहता है",
