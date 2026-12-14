@@ -64,9 +64,18 @@ def build_video(story):
                           preset="ultrafast", logger=None)
     return "video.mp4"
 
-def tg_message(text):
-    requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-                  data={"chat_id": TG_CHAT, "text": text}, timeout=60).raise_for_status()
+ def tg_message(text):
+    url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
+    # Telegram की 4096 characters की limit के लिए text को टुकड़ों में भेजें
+    for i in range(0, len(text), 4000):
+        r = requests.post(
+            url,
+            data={"chat_id": TG_CHAT, "text": text[i:i+4000]},  # बिना parse_mode के
+            timeout=60,
+        )
+        if not r.ok:
+            print("Telegram error:", r.text)
+        r.raise_for_status()
 
 def tg_video(path, caption):
     with open(path, "rb") as f:
