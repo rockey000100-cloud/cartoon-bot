@@ -18,7 +18,7 @@ THEMES = ["चूहा और बिल्ली", "एक छोटा हा�
 
 def get_story():
     genai.configure(api_key=GEMINI_KEY)
-    model = genai.GenerativeModel("gemini-2.5-flash")
+    model = genai.GenerativeModel("gemini-3.5-flash-lite")
     theme = random.choice(THEMES)
     prompt = f"""बच्चों के लिए हिंदी (देवनागरी) लंबी cartoon कहानी लिखो। विषय: {theme}।
 कहानी में 25 से 30 scenes हों। हर scene में 2-3 वाक्य हों, ताकि पूरी कहानी लगभग 5 मिनट में बोली जाए।
